@@ -2,7 +2,7 @@
 .logo img{width:clamp(180px,17vw,220px)}
 
 /* Opening scene: the FinalStar home page, redrawn in pixels */
-.opening canvas{position:absolute;z-index:-2;inset:0;width:100%;height:100%;touch-action:pan-y}
+.opening canvas,.call canvas{position:absolute;z-index:-2;inset:0;width:100%;height:100%;touch-action:pan-y}
 .opening .text{pointer-events:none}
 .opening .button{pointer-events:auto}
 .opening h1{font-size:clamp(56px,min(8.6vw,16.5vh),168px);line-height:.94}
@@ -21,7 +21,41 @@
 .js .step{position:absolute;inset:auto var(--gutter) clamp(28px,4.5vh,48px);margin:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .35s,visibility .35s}
 .js .step.on{opacity:1;visibility:visible;transform:none}
 
+/* The game page: its name, half solid and half gone */
+.title{padding:0}
+.title canvas{position:absolute;inset:0;width:100%;height:100%}
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.next h2{font-size:clamp(40px,6vw,96px)}
+
+/* About */
+.pixel-star{justify-self:center;height:min(52vh,38vw);width:auto}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,64px);margin-top:clamp(56px,8vw,110px)}
+.ways a{display:block;padding:22px 0;border-top:1px solid var(--graphite);text-decoration:none}
+.ways b{display:block;font:500 clamp(24px,2.6vw,38px)/1.15 "Archivo Wide",Archivo,Arial,sans-serif;letter-spacing:-.015em}
+.ways span{display:block;margin-top:8px;color:var(--silver)}
+.ways a:hover b{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.16em}
+
+.page:focus,.call:focus,.next:focus{outline:0}
+.bar a[aria-current]{text-decoration:underline;text-underline-offset:7px}
+.lost-page{min-height:88svh}
+.lost-page h1{font-size:clamp(42px,6vw,88px);letter-spacing:-.025em;color:var(--white)}
+.lost-page .lead{margin-bottom:32px}
+.lost-page .button{background-color:#000}
+
+/* Footer */
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px clamp(20px,4vw,64px);align-items:start;padding:clamp(44px,5vw,72px) var(--gutter) 28px}
+.foot-logo img{display:block;width:220px;height:auto;margin-left:-6px}
+.foot nav{display:block}
+.foot h2{margin:0 0 6px;font:500 15px/1.4 Archivo,Arial,sans-serif;letter-spacing:0;color:var(--gray)}
+.foot nav a{display:flex}
+.foot p{grid-column:1/-1;margin-top:12px;padding-top:20px;border-top:1px solid #232322}
+
 @media(max-width:760px){
+  .bar .parent{display:none} /* still in the footer */
+  .pixel-star{height:min(38vh,72vw)}
+  .ways{grid-template-columns:minmax(0,1fr)}
+  .foot{grid-template-columns:1fr 1fr}
+  .foot-logo{grid-column:1/-1}
   .bar .logo img{width:148px}
   .opening h1{font-size:16.5vw}
   .step h2{font-size:19vw}

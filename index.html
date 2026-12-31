@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FinalStar Games</title>
-<meta name="claude:search" content="Website for FinalStar Games, the games division of FinalStar. Black and white: the FinalStar star rising over a planet, redrawn in pixels that scatter under the pointer, then a scroll scene where the star goes from a few squares to a wireframe to a solid shape in flight. Links back to the FinalStar site. A game studio home page or landing page.">
-<meta name="description" content="FinalStar Games is the games division of FinalStar. We make games that are built to be played.">
+<meta name="description" content="FinalStar Games is the games division of FinalStar. Our first game is Half Way to Death.">
 <meta name="theme-color" content="#000000">
-<!-- SHARING CARD: these addresses must match where the site is hosted -->
 <link rel="canonical" href="https://games.finalstar.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FinalStar Games">
-<meta property="og:title" content="FinalStar Games: Built to be played">
-<meta property="og:description" content="The games division of FinalStar.">
+<meta property="og:title" content="FinalStar Games">
+<meta property="og:description" content="FinalStar Games is the games division of FinalStar. Our first game is Half Way to Death.">
 <meta property="og:url" content="https://games.finalstar.org/">
 <meta property="og:image" content="https://games.finalstar.org/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,6 +20,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/ArchivoSemiExpanded-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="games.css">
@@ -32,8 +31,10 @@
 <header class="bar">
   <a class="logo" href="#top"><img src="logo.svg" alt="FinalStar Games" width="220" height="45"></a>
   <nav aria-label="Main">
-    <a href="https://finalstar.org/">FinalStar</a>
-    <a href="https://finalstar.org/#contact">Contact</a>
+    <a href="half-way-to-death.html">Game</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://finalstar.org/" class="parent">FinalStar</a>
   </nav>
 </header>
 
@@ -68,19 +69,29 @@
 
 <section class="closing">
   <h2>Half Way to Death</h2>
-  <p>Our first game. FinalStar Games is the games division of FinalStar, a New Jersey parent company.</p>
-  <a class="button" href="https://finalstar.org/">Go to FinalStar</a>
+  <p>Our first game.</p>
+  <a class="button" href="half-way-to-death.html">See the game</a>
 </section>
 </main>
 
-<footer>
-  <p>&copy; <span id="year">2026</span> FinalStar</p>
-  <nav aria-label="Footer">
-    <a href="https://finalstar.org/">FinalStar</a>
-    <a href="https://finalstar.org/#contact">Contact</a>
-    <a href="https://finalstar.org/#terms">Terms</a>
-    <a href="https://finalstar.org/#privacy">Privacy</a>
+<footer class="foot">
+  <a class="foot-logo" href="./"><img src="logo.svg" alt="FinalStar Games" width="220" height="45" loading="lazy"></a>
+  <nav aria-label="Games">
+    <h2>Games</h2>
+    <a href="half-way-to-death.html">Half Way to Death</a>
+    <a href="about.html">About</a>
   </nav>
+  <nav aria-label="Company">
+    <h2>Company</h2>
+    <a href="https://finalstar.org/">FinalStar</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <nav aria-label="Legal">
+    <h2>Legal</h2>
+    <a href="terms.html">Terms of service</a>
+    <a href="privacy.html">Privacy policy</a>
+  </nav>
+  <p>&copy; <span id="year">2026</span> FinalStar. FinalStar Games is a division of FinalStar.</p>
 </footer>
 
 <script src="games.js"></script>

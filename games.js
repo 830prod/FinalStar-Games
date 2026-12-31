@@ -52,9 +52,9 @@ function squares(cols) {
   return out;
 }
 
-/* ---------- Opening scene ---------- */
-{
-  const canvas = $('pixels');
+/* ---------- Opening scene (and, without the star, Contact and Page not found) ---------- */
+if ($('pixels')) {
+  const canvas = $('pixels'), plain = 'plain' in canvas.dataset;
   // Ordered dithering: shades made only from the pattern of lit squares
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(n => (n + .5) / 16);
   const back = document.createElement('canvas');
@@ -66,7 +66,7 @@ function squares(cols) {
     const { w, h } = view, wide = isWide(w, h);
     cell = wide ? Math.max(5, Math.round(w / 230)) : 4;
     const cols = Math.ceil(w / cell), rows = Math.ceil(h / cell);
-    const cx = w * (wide ? .64 : .5), top = h * (wide ? .42 : .45), R = w * (wide ? 3 : 2.4);
+    const cx = w * (wide && !plain ? .64 : .5), top = h * (plain ? .74 : wide ? .42 : .45), R = w * (wide ? 3 : 2.4);
 
     // Sky, glow and planet, one canvas pixel per square
     back.width = cols; back.height = rows;
@@ -75,8 +75,8 @@ function squares(cols) {
       const px = (x + .5) * cell, py = (y + .5) * cell;
       const d = Math.hypot(px - cx, py - top - R) - R; // above the edge is positive
       const near = Math.exp(-(((px - cx) / (w * (wide ? .42 : .7))) ** 2));
-      const light = d > 0 ? (.62 * Math.exp(-d / (h * .06)) + .14 * Math.exp(-d / (h * .26))) * (.35 + .65 * near)
-        : .3 * Math.exp(d / (h * .13)) * near;
+      const light = (plain ? .6 : 1) * (d > 0 ? (.62 * Math.exp(-d / (h * .06)) + .14 * Math.exp(-d / (h * .26))) * (.35 + .65 * near)
+        : .3 * Math.exp(d / (h * .13)) * near);
       let tone = '';
       if (Math.abs(d) < cell * .55) tone = '#F5F3EE';
       else if (light > BAYER[(y % 4) * 4 + x % 4]) tone = d > 0 ? '#8A8883' : '#4A4947';
@@ -87,7 +87,7 @@ function squares(cols) {
     // The star, one loose square at a time
     const size = Math.min(h * (wide ? .36 : .33), w * .72) * .91, n = Math.round(size / cell);
     const ox = Math.round((cx - size / 2) / cell), oy = Math.round((top - size * 1.1 * .9) / cell);
-    dots = squares(n).filter(s => s[2] > .42).map(([x, y]) => {
+    dots = plain ? [] : squares(n).filter(s => s[2] > .42).map(([x, y]) => {
       const hx = (ox + x) * cell, hy = (oy + y) * cell, settled = calm || born !== null;
       const a = Math.random() * 7, r = w * (.3 + Math.random() * .5);
       return { hx, hy, x: settled ? hx : hx + Math.cos(a) * r, y: settled ? hy : hy + Math.sin(a) * r, vx: 0, vy: 0, wait: Math.random() * 500 };
@@ -125,7 +125,7 @@ function squares(cols) {
   if (!calm) {
     const move = e => { const b = canvas.getBoundingClientRect(); pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; };
     const away = () => { pointer.x = pointer.y = -9999; };
-    const area = $('top');
+    const area = canvas.parentElement;
     area.addEventListener('pointermove', move);
     area.addEventListener('pointerdown', move);
     for (const n of ['pointerleave', 'pointerup', 'pointercancel']) area.addEventListener(n, e => { if (n === 'pointerleave' || e.pointerType !== 'mouse') away(); });
@@ -134,7 +134,7 @@ function squares(cols) {
 }
 
 /* ---------- Scroll scene ---------- */
-{
+if ($('making')) {
   const canvas = $('making'), section = $('how'), steps = [...document.querySelectorAll('.step')];
   const GRIDS = [5, 7, 10, 14, 20, 28, 40].map(n => [n, squares(n)]);
   const rush = Array.from({ length: 150 }, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]);
@@ -264,4 +264,58 @@ function squares(cols) {
   size.observe(canvas);
   if (calm) addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
   else whileVisible(canvas, draw);
+}
+
+/* ---------- The game's name: solid at the start, gone by the end ---------- */
+if ($('title')) {
+  const canvas = $('title');
+  let view, cell, bits = [];
+
+  const setup = () => {
+    view = fit(canvas);
+    const { w, h } = view, lines = ['Half Way', 'to Death'];
+    cell = w > 760 ? Math.max(4, Math.round(w / 260)) : 3;
+    const c = document.createElement('canvas'), k = 4;
+    c.width = Math.ceil(w / cell) * k; c.height = Math.ceil(h / cell) * k;
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.scale(k / cell, k / cell);
+    const font = n => { g.font = `500 ${n}px "Archivo Wide", Archivo, Arial, sans-serif`; };
+    font(100);
+    const widest = Math.max(...lines.map(l => g.measureText(l).width)) / 100;
+    const left = Math.max(w * .05, 20), size = Math.min((w - left * 2) * .94 / widest, h * .36);
+    font(size);
+    const first = h / 2 - size * .12;
+    lines.forEach((l, i) => g.fillText(l, left - size * .06, first + i * size));
+    const data = g.getImageData(0, 0, c.width, c.height).data;
+    const end = left + widest * size;
+    bits = [];
+    for (let y = 0; y < c.height / k; y++) for (let x = 0; x < c.width / k; x++) {
+      let sum = 0;
+      for (let j = 0; j < k; j++) for (let i = 0; i < k; i++) sum += data[((y * k + j) * c.width + x * k + i) * 4 + 3];
+      if (sum < 255 * k * k * .45) continue;
+      const along = clamp((x * cell - left) / (end - left)), gone = clamp((along - .42) / .58);
+      const loose = Math.random() < gone * .85;
+      bits.push({ x, y, loose, start: Math.random(), pace: .05 + Math.random() * .08, dx: (.3 + Math.random()) * 26, dy: (Math.random() - .72) * 34 });
+    }
+  };
+
+  const draw = t => {
+    const { ctx, w, h } = view, s = calm ? 0 : t / 1000;
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#F5F3EE';
+    const gap = cell < 4 ? .6 : 1;
+    for (const b of bits) {
+      const p = b.loose ? (b.start + s * b.pace) % 1 : 0;
+      ctx.globalAlpha = b.loose ? (1 - p) * .9 : 1;
+      ctx.fillRect(Math.round(b.x + b.dx * p * p) * cell, Math.round(b.y + b.dy * p * p) * cell, cell - gap, cell - gap);
+    }
+  };
+
+  const start = () => { setup(); draw(0); };
+  const titleSize = new ResizeObserver(start);
+  titleSize.observe(canvas);
+  document.fonts.load('500 100px "Archivo Wide"').then(start, () => {});
+  if (!calm) whileVisible(canvas, draw);
 }
