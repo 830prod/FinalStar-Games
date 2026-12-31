@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinalStar Games</title>
+<meta name="claude:search" content="Website for FinalStar Games, the games division of FinalStar. Black and white: the FinalStar star rising over a planet, redrawn in pixels that scatter under the pointer, then a scroll scene where the star goes from a few squares to a wireframe to a solid shape in flight. Links back to the FinalStar site. A game studio home page or landing page.">
+<meta name="description" content="FinalStar Games is the games division of FinalStar. We make games that are built to be played.">
+<meta name="theme-color" content="#000000">
+<!-- SHARING CARD: these addresses must match where the site is hosted -->
+<link rel="canonical" href="https://830prod.github.io/FinalStar-Games/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FinalStar Games">
+<meta property="og:title" content="FinalStar Games: Built to be played">
+<meta property="og:description" content="The games division of FinalStar.">
+<meta property="og:url" content="https://830prod.github.io/FinalStar-Games/">
+<meta property="og:image" content="https://830prod.github.io/FinalStar-Games/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The FinalStar star in pixels, rising over the edge of a planet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ArchivoSemiExpanded-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="games.css">
+</head>
+<body>
+<a class="skip" href="#how">Skip to content</a>
+
+<header class="bar">
+  <a class="logo" href="#top"><img src="logo.svg" alt="FinalStar Games" width="220" height="45"></a>
+  <nav aria-label="Main">
+    <a href="https://830prod.github.io/FinalStar/">FinalStar</a>
+    <a href="https://830prod.github.io/FinalStar/#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="scene opening" id="top">
+  <canvas id="pixels" aria-hidden="true"></canvas>
+  <div class="text">
+    <h1>FinalStar <span>Games</span></h1>
+    <p>Built to be played.</p>
+    <a class="button" href="#how">How we make them</a>
+  </div>
+</section>
+
+<!-- One picture that changes as you scroll: squares, then lines, then a solid star in flight -->
+<section class="making" id="how" tabindex="-1">
+  <div class="hold">
+    <canvas id="making" aria-hidden="true"></canvas>
+    <div class="text step">
+      <h2>We draw</h2>
+      <p>Every game starts as a few squares on a screen.</p>
+    </div>
+    <div class="text step">
+      <h2>We build</h2>
+      <p>The world, the rules and the sound.</p>
+    </div>
+    <div class="text step">
+      <h2>We play</h2>
+      <p>Over and over, until it&rsquo;s fun.</p>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>Half Way to Death</h2>
+  <p>Our first game. FinalStar Games is the games division of FinalStar, a New Jersey parent company.</p>
+  <a class="button" href="https://830prod.github.io/FinalStar/">Go to FinalStar</a>
+</section>
+</main>
+
+<footer>
+  <p>&copy; <span id="year">2026</span> FinalStar</p>
+  <nav aria-label="Footer">
+    <a href="https://830prod.github.io/FinalStar/">FinalStar</a>
+    <a href="https://830prod.github.io/FinalStar/#contact">Contact</a>
+    <a href="https://830prod.github.io/FinalStar/#terms">Terms</a>
+    <a href="https://830prod.github.io/FinalStar/#privacy">Privacy</a>
+  </nav>
+</footer>
+
+<script src="games.js"></script>
+</body>
+</html>
